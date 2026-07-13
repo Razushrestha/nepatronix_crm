@@ -185,7 +185,6 @@ function nextAuthUseSecureCookies(): boolean {
 }
 
 export const authOptions: NextAuthOptions = {
-  trustHost: true,
   useSecureCookies: nextAuthUseSecureCookies(),
   providers: [
     CredentialsProvider({
