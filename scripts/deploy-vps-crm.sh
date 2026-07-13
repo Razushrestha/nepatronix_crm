@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy / refresh CRM on port 3001 (crm.nepatronix.org).
+# Deploy / refresh CRM (default port 3005).
 # Assumes repo is at /var/www/crm and .env.production is already configured.
 #
 # Usage on VPS:
@@ -34,4 +34,5 @@ else
 fi
 
 pm2 save
-echo "Done. CRM should be on http://127.0.0.1:3001 (nginx → crm.nepatronix.org)"
+PORT=$(grep '^PORT=' .env.production 2>/dev/null | cut -d= -f2- | tr -d '\r' || echo "3005")
+echo "Done. CRM on http://127.0.0.1:${PORT}"

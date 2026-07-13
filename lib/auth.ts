@@ -179,7 +179,14 @@ function applyOrgFieldsToToken(
   token.orgOnboardingCompleted = org.orgOnboardingCompleted;
 }
 
+/** Secure cookies only when NEXTAUTH_URL is HTTPS — required for HTTP/IP deploys (port 3005). */
+function nextAuthUseSecureCookies(): boolean {
+  return (process.env.NEXTAUTH_URL ?? "").trim().toLowerCase().startsWith("https://");
+}
+
 export const authOptions: NextAuthOptions = {
+  trustHost: true,
+  useSecureCookies: nextAuthUseSecureCookies(),
   providers: [
     CredentialsProvider({
       name: "Credentials",

@@ -1,5 +1,5 @@
 /**
- * PM2 — CRM only (port 3001, crm.nepatronix.org).
+ * PM2 — CRM (default port 3005).
  *
  * Loads .env.production via dotenv so MONGODB_URI is always passed to Next.js.
  */
@@ -13,6 +13,7 @@ if (loaded.error) {
 }
 
 const productionEnv = loaded.parsed || {};
+const port = String(productionEnv.PORT || "3005");
 
 if (!productionEnv.MONGODB_URI) {
   console.error("[ecosystem] FATAL: MONGODB_URI missing in .env.production");
@@ -25,14 +26,13 @@ module.exports = {
       name: "crm",
       cwd: __dirname,
       script: "node_modules/next/dist/bin/next",
-      args: "start -p 3001",
+      args: `start -p ${port}`,
       instances: 1,
       autorestart: true,
       max_memory_restart: "800M",
       env: {
         NODE_ENV: "production",
-        PORT: "3001",
-        NEXTAUTH_URL: "https://crm.nepatronix.org",
+        PORT: port,
         ...productionEnv,
       },
     },
