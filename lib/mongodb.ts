@@ -41,6 +41,11 @@ export function mongoDbNameFromUri(uri: string): string {
   return base.slice(slash + 1);
 }
 
+/** True if URI targets localhost (typical no-auth MongoDB on VPS). */
+export function mongoUriIsLocalhost(uri: string): boolean {
+  return /^mongodb(?:\+srv)?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?(?:\/|$|\?)/i.test(uri);
+}
+
 async function connectDB(): Promise<typeof mongoose> {
   validateEnv();
   const MONGODB_URI = process.env.MONGODB_URI as string;
@@ -57,11 +62,18 @@ async function connectDB(): Promise<typeof mongoose> {
   if (!cached.promise) {
     const db = mongoDbNameFromUri(MONGODB_URI);
     const hasAuth = mongoUriHasCredentials(MONGODB_URI);
+    const isLocal = mongoUriIsLocalhost(MONGODB_URI);
     if (db) {
-      console.info(
-        `[mongodb] connecting to database: ${db} (credentials in URI: ${hasAuth ? "yes" : "NO — auth will fail"})`
-      );
-      if (!hasAuth) {
+      if (hasAuth) {
+        console.info(`[mongodb] connecting to database: ${db} (credentials in URI: yes)`);
+      } else if (isLocal) {
+        console.info(
+          `[mongodb] connecting to database: ${db} (local MongoDB, no credentials — OK if auth is disabled on 127.0.0.1)`
+        );
+      } else {
+        console.warn(
+          `[mongodb] connecting to database: ${db} (no credentials in URI — remote MongoDB usually requires auth)`
+        );
         console.error(
           `[mongodb] MONGODB_URI has no username/password (${maskMongoUri(MONGODB_URI)}). ` +
             `On VPS use the same user as ETG or run: sudo bash scripts/provision-crm-mongodb-from-etg.sh`
