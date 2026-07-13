@@ -4,8 +4,9 @@
 # Prerequisites: Node 20+, PM2, MongoDB, git, ufw allow 3005/tcp
 #
 # Usage:
-#   export CRM_REPO=https://github.com/nepatronixweb/crm.git
 #   sudo bash scripts/vps-fresh-install.sh
+#   — or full deploy with MongoDB check:
+#   sudo bash scripts/vps-deploy.sh
 #
 # After install, open: http://YOUR_SERVER_IP:3005/login
 # Default admin: admin@etg.com / Admin@123
@@ -14,7 +15,7 @@ set -euo pipefail
 
 APP_DIR="${APP_DIR:-/var/www/crm}"
 PM2_NAME="${PM2_NAME:-crm}"
-CRM_REPO="${CRM_REPO:-https://github.com/nepatronixweb/crm.git}"
+CRM_REPO="${CRM_REPO:-https://github.com/Razushrestha/nepatronix_crm.git}"
 CRM_BRANCH="${CRM_BRANCH:-main}"
 SERVER_IP="${SERVER_IP:-$(curl -4 -s ifconfig.me 2>/dev/null || echo "127.0.0.1")}"
 

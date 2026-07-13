@@ -40,4 +40,4 @@ if [[ "${WIPE_MONGO:-0}" == "1" ]] && command -v mongosh >/dev/null 2>&1; then
 fi
 
 echo ""
-echo "Done. Next: bash scripts/vps-fresh-install.sh"
+echo "Done. Next: bash scripts/vps-deploy.sh  (or scripts/vps-fresh-install.sh)"
